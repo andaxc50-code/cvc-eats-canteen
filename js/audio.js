@@ -1,4 +1,9 @@
-/* เสียงแจ้งเตือนด้วย Web Audio API */
-CVC.Audio={ctx:null,
- beep(seq){const s=CVC.S.get('settings',{});if(!s.sound)return;try{this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();let t=this.ctx.currentTime;seq.forEach(f=>{const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(this.ctx.destination);g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.25);t+=.28})}catch(e){}},
- newOrder(){this.beep([660,880])},ready(){this.beep([523,659,784])}};
+/* audio.js — เสียงแจ้งเตือน Web Audio API (CVC EATS วิทยาลัยอาชีวศึกษาชุมพร) */
+/* ===== เสียงแจ้งเตือนด้วย Web Audio API ===== */
+let AC;function beep(f=880){if(!ld('settings',{}).sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.18)}catch(e){}}
+/* สลับเปิด/ปิดเสียงแจ้งเตือน เก็บค่าไว้ใน cvc_settings */
+function toggleSound(){const s=ld('settings',{});s.sound=!s.sound;sv('settings',s);beep();render()}
+
+/* เสียงเฉพาะเหตุการณ์ */
+function playNewOrderSound(){beep(880);setTimeout(()=>beep(990),150)} // มีออเดอร์ใหม่ฝั่งร้านค้า
+function playReadyOrderSound(){beep(1040);setTimeout(()=>beep(1320),180)} // อาหารพร้อมรับฝั่งผู้สั่ง

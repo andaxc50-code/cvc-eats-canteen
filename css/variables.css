@@ -1,1 +1,2 @@
-:root{--primary:#0284C7;--accent:#0EA5E9;--dark:#0369A1;--tint:#E0F2FE;--bg:#F0F9FF;--line:#BAE6FD;--ok:#16A34A;--warn:#D97706;--bad:#DC2626;--ink:#0C2A3E;--mute:#5B7A8E;--font:'Prompt','Noto Sans Thai','Sarabun',system-ui,sans-serif;--r:14px;--sh:0 4px 16px rgba(3,105,161,.12);--z-bar:50;--z-drawer:80;--z-modal:100;--z-toast:200;--gap:12px}
+/* ตัวแปรธีมสีฟ้าไซไฟวิทยาลัย */
+:root{--primary:#0284C7;--sky:#0EA5E9;--cyan:#38BDF8;--deep:#0369A1;--navy:#082F49;--soft:#E0F2FE;--surface:#F0F9FF;--line:#BAE6FD;--line-2:#7DD3FC;--font:"Prompt","Noto Sans Thai","Sarabun",sans-serif;--radius:12px;--glow:0 0 18px rgba(56,189,248,.45);--shadow:0 2px 6px rgba(3,105,161,.15);--safe-b:env(safe-area-inset-bottom,0px);--z-nav:40;--z-modal:50;--z-gate:80}

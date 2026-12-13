@@ -1,2 +1,2 @@
-.print-only{display:none}
-@media print{.bar,.hero,.quick,.chips,.ov,#toast,button,.no-print{display:none!important}.print-only{display:block!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}@page{margin:16mm}}
+/* พิมพ์ / บันทึก PDF เฉพาะส่วนสรุปผลการทดลองใช้งาน */
+@media print{header,#bnav,#fcart,.no-print,#gate,#modal,#toast,nav{display:none!important}body{background:#fff}#summary{border:0;box-shadow:none;font-size:14pt}}
