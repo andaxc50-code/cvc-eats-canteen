@@ -1,0 +1,2 @@
+.print-only{display:none}
+@media print{.bar,.hero,.quick,.chips,.ov,#toast,button,.no-print{display:none!important}.print-only{display:block!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}@page{margin:16mm}}

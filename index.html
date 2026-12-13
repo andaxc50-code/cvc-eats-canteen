@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CVC EATS — สั่งอาหารล่วงหน้า วิทยาลัยอาชีวศึกษาชุมพร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/print-summary.css">
+</head><body>
+<header class="bar"><div class="who" id="who"></div><span id="modeBtns" class="row"></span><button id="authBtn"></button><button id="soundBtn" onclick="CVC.App.sound()"></button><button onclick="CVC.App.reset()">รีเซ็ตข้อมูลเริ่มต้น</button></header>
+<main>
+<section id="customerView">
+ <div class="hero"><h1>CVC EATS</h1><p>📍 โรงอาหาร วิทยาลัยอาชีวศึกษาชุมพร (สั่งล่วงหน้าและรับเองที่หน้าร้านเท่านั้น)</p><p>สั่งก่อนพักเที่ยง ลดเวลารอคิว ลดความแออัดในโรงอาหาร</p><div class="quick"><button id="ordBtn" onclick="CVC.U.openOrders()"></button><button id="cartBtn" onclick="CVC.U.openCart()"></button></div></div>
+ <div class="row"><input id="q" class="sp" placeholder="ค้นหาร้านหรือเมนู" oninput="CVC.U.search(this.value)"><button id="q-clear" class="hide" onclick="CVC.U.clear()">ล้าง</button></div>
+ <div class="chips" id="cats"></div><div class="grid" id="shopGrid"></div>
+</section>
+<section id="merchantView" class="hide"></section>
+<section id="adminView" class="hide"></section>
+</main>
+
+<div class="ov" id="authModal"><div class="box">
+ <div class="row"><b class="sp">เข้าสู่ระบบ CVC EATS</b><button onclick="CVC.A.close()">ปิด</button></div>
+ <div class="tabs"><button id="tb-cl" onclick="CVC.A.tab('cl')">นักเรียน/บุคลากร</button><button id="tb-cr" onclick="CVC.A.tab('cr')">ลงทะเบียน</button><button id="tb-m" onclick="CVC.A.tab('m')">ร้านค้า</button><button id="tb-a" onclick="CVC.A.tab('a')">ผู้ดูแล</button></div>
+ <div id="t-cl"><label>รหัสนักศึกษา / รหัสบุคลากร</label><input id="cl-id" placeholder="67219100199" inputmode="numeric"><label>รหัสผ่าน</label><input id="cl-pw" type="password" placeholder="123456"><button class="btn-p btn-w" onclick="CVC.A.loginCustomer()">เข้าสู่ระบบ</button><div class="row" style="margin-top:8px"><button onclick="CVC.A.quick('67219100199')">เข้าด่วน: นักศึกษา ปวช. 3/5</button><button onclick="CVC.A.quick('T001')">เข้าด่วน: ครู/อาจารย์</button></div><button class="btn-w" style="margin-top:8px" onclick="CVC.A.guest()">เข้าดูเมนูแบบผู้เยี่ยมชม (Guest)</button></div>
+ <div id="t-cr" class="hide"><label>รหัสนักศึกษา / บุคลากร</label><input id="cr-id"><label>ชื่อ-สกุล</label><input id="cr-name"><label>ระดับชั้น/แผนกวิชา</label><select id="cr-lv"></select><label>เบอร์โทร</label><input id="cr-ph" inputmode="tel"><label>ตั้งรหัสผ่าน</label><input id="cr-pw" type="password"><button class="btn-p btn-w" onclick="CVC.A.register()">ลงทะเบียนผู้ใช้งานใหม่</button></div>
+ <div id="t-m" class="hide"><label>ร้านค้าในโรงอาหาร</label><select id="m-shop" onchange="CVC.A.shopHint()"></select><label>หรือกรอกเบอร์โทรร้านค้า (ไม่บังคับ)</label><input id="m-phone" inputmode="tel"><label>PIN 4 หลัก</label><input id="m-pin" type="password" maxlength="4" inputmode="numeric"><div class="note" id="m-hint"></div><div class="row"><button onclick="CVC.A.autoPin()">กรอก PIN ทดสอบอัตโนมัติ</button><button class="btn-p sp" onclick="CVC.A.loginMerchant()">เข้าสู่ระบบร้านค้า</button></div><button class="btn-w" style="margin-top:8px" onclick="CVC.AD.openReg()">+ สมัครเปิดร้านค้าใหม่ (สำหรับแม่ครัว)</button></div>
+ <div id="t-a" class="hide"><label>ชื่อผู้ใช้</label><input id="a-user" value="admin"><label>รหัสผ่าน</label><input id="a-pw" type="password"><div class="row"><button onclick="document.getElementById('a-pw').value=CVC.ADMIN_CODE">กรอกรหัสทดสอบอัตโนมัติ</button><button class="btn-p sp" onclick="CVC.A.loginAdmin()">เข้าสู่ระบบผู้ดูแล</button></div></div>
+</div></div>
+
+<div class="ov" id="regModal"><div class="box"><div class="row"><b class="sp">สมัครเปิดร้านค้าใหม่</b><button onclick="document.getElementById('regModal').classList.remove('show')">ปิด</button></div>
+ <div class="note red">จำกัดเฉพาะผู้ประกอบการที่ได้รับอนุญาตในโรงอาหารวิทยาลัยอาชีวศึกษาชุมพรเท่านั้น ห้ามนักเรียนสมัครเล่นหรือสร้างข้อมูลเท็จ</div>
+ <label>ชื่อร้านค้า</label><input id="r-name"><label>หมายเลขล็อกในโรงอาหาร</label><input id="r-lot" inputmode="numeric" placeholder="5"><label>หมวดหมู่อาหาร</label><select id="r-cat"></select><label>ชื่อ-สกุลแม่ครัว / ผู้ประกอบการ</label><input id="r-owner"><label>เบอร์โทรศัพท์ติดต่อ</label><input id="r-ph" inputmode="tel"><label>PIN เข้าจัดการร้าน (4 หลัก)</label><input id="r-pin" maxlength="4" inputmode="numeric"><label>รหัสยืนยันผู้ประกอบการจากเจ้าหน้าที่โรงอาหาร</label><input id="r-code" placeholder="CVC-SHOP2569"><button class="btn-p btn-w" onclick="CVC.AD.submit()">ส่งคำขอสมัครเปิดร้าน</button></div></div>
+
+<div class="ov" id="custModal"><div class="box"><div class="row"><span class="sp"></span><button onclick="document.getElementById('custModal').classList.remove('show')">ปิด</button></div><div id="cust-body"></div></div></div>
+<div class="ov drawer" id="cartDrawer"><div class="box"><div class="row"><b class="sp">ตะกร้าสินค้า</b><button onclick="document.getElementById('cartDrawer').classList.remove('show')">ปิด</button></div><div id="cart-body"></div></div></div>
+<div class="ov drawer" id="ordDrawer"><div class="box"><div class="row"><b class="sp">ออเดอร์ของฉัน</b><button onclick="document.getElementById('ordDrawer').classList.remove('show')">ปิด</button></div><div id="ord-body"></div></div></div>
+<div id="toast" role="status"></div>
+<script src="js/config.js"></script><script src="js/mock-data.js"></script><script src="js/storage.js"></script><script src="js/audio.js"></script><script src="js/auth.js"></script><script src="js/customer.js"></script><script src="js/merchant.js"></script><script src="js/admin.js"></script><script src="js/app.js"></script>
+</body></html>
